@@ -1,0 +1,27 @@
+@font-face { font-family: 'Rubik'; src: url('fonts/rubik.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Big Shoulders Display'; src: url('fonts/big-shoulders-display.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --bg: #FFFBEA; --line: #ECE4C6; --ink: #1A1A1A; --body: #4A4740; --acc: #FF4A2E; --acc-t: #D93A20; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 'Rubik', system-ui, sans-serif; }
+a { color: var(--acc-t); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 16px clamp(16px, 5vw, 56px); border-bottom: 1px solid var(--line); background: #fff; }
+.logo { height: 32px; width: auto; }
+.top nav { display: flex; gap: 22px; font-weight: 600; flex-wrap: wrap; }
+.top nav a { color: var(--ink); text-decoration: none; }
+.top nav a:hover { color: var(--acc-t); text-decoration: underline; }
+main { max-width: 1080px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 56px); }
+section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+section:last-child { border-bottom: 0; }
+h1, h2 { font-family: 'Big Shoulders Display', 'Rubik', sans-serif; font-weight: 800; line-height: 1; margin: 0 0 18px; }
+h1 { font-size: clamp(44px, 7vw, 76px); max-width: 14em; }
+h2 { font-size: 36px; }
+p, li { color: var(--body); max-width: 70ch; }
+b { color: var(--ink); }
+ul { padding-left: 20px; display: grid; gap: 10px; }
+.hero { padding-top: 56px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 36px; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 700; text-decoration: none; border: 1px solid #DDD3AE; color: var(--ink); background: #fff; }
+.btn.primary { background: var(--acc); border-color: var(--acc); color: #fff; }
+.shot { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(26, 26, 26, .1); }
+.foot { text-align: center; padding: 32px 16px; color: var(--body); font-size: 15px; border-top: 1px solid var(--line); }

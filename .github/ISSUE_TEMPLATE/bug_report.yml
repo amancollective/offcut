@@ -1,0 +1,34 @@
+name: Something's broken
+description: Offcut isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Uploading video
+        - Transcripts and captions files
+        - Suggested clips
+        - Trimming and captions
+        - Rendering
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say how long the video was, its format, and what went wrong. Never paste your API key. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Docker on Render, Node 22 and ffmpeg on a VPS

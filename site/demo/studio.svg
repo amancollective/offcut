@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080"><title>A made-up podcast studio with two hosts</title>
+<rect width="1920" height="1080" fill="#2B2A33"/>
+<rect y="760" width="1920" height="320" fill="#3A3644"/>
+<g fill="#35323F"><rect x="80" y="120" width="120" height="120" rx="8"/><rect x="220" y="120" width="120" height="120" rx="8"/><rect x="80" y="260" width="120" height="120" rx="8"/><rect x="220" y="260" width="120" height="120" rx="8"/><rect x="1580" y="120" width="120" height="120" rx="8"/><rect x="1720" y="120" width="120" height="120" rx="8"/><rect x="1580" y="260" width="120" height="120" rx="8"/><rect x="1720" y="260" width="120" height="120" rx="8"/></g>
+<rect x="760" y="110" width="400" height="90" rx="45" fill="#FF4A2E"/>
+<text x="960" y="170" text-anchor="middle" font-family="Rubik, Arial, sans-serif" font-weight="800" font-size="44" fill="#FFFFFF">SMALL STEPS</text>
+<circle cx="610" cy="470" r="110" fill="#C98E6B"/><path d="M500 440 Q610 300 720 440 Q700 360 610 350 Q520 360 500 440Z" fill="#3B2A22"/>
+<rect x="470" y="580" width="280" height="320" rx="120" fill="#4C7A9E"/>
+<circle cx="1310" cy="470" r="110" fill="#8E5B3F"/><path d="M1195 470 Q1180 330 1310 340 Q1440 330 1425 470 Q1420 390 1310 385 Q1200 390 1195 470Z" fill="#1E1A19"/>
+<rect x="1170" y="580" width="280" height="320" rx="120" fill="#E1B94A"/>
+<rect x="300" y="760" width="1320" height="40" rx="10" fill="#5A4E43"/>
+<g fill="#1A1A1A"><rect x="760" y="560" width="60" height="110" rx="30"/><rect x="784" y="670" width="12" height="90"/><rect x="1100" y="560" width="60" height="110" rx="30"/><rect x="1124" y="670" width="12" height="90"/></g>
+<g fill="#55525E"><rect x="770" y="575" width="40" height="6"/><rect x="770" y="590" width="40" height="6"/><rect x="1110" y="575" width="40" height="6"/><rect x="1110" y="590" width="40" height="6"/></g>
+</svg>

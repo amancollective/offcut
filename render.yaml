@@ -1,0 +1,22 @@
+# Lets "Deploy to Render" set up Offcut in a few clicks. It builds the Docker
+# image (which has ffmpeg) and keeps videos and clips on a disk, which needs one
+# of Render's paid plans. Videos are big: raise the disk size if you keep many.
+services:
+  - type: web
+    name: offcut
+    runtime: docker
+    plan: standard
+    healthCheckPath: /health
+    disk:
+      name: offcut-data
+      mountPath: /data
+      sizeGB: 20
+    envVars:
+      - key: OFFCUT_PASSWORD
+        generateValue: true
+      - key: OFFCUT_SECRET
+        generateValue: true
+      - key: OFFCUT_TRUST_PROXY
+        value: "1"
+      - key: OFFCUT_OPENAI_KEY
+        sync: false

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Offcut</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <img src="../logo.svg" alt="Offcut" class="logo" width="85" height="28">
+    <nav id="tabs" aria-label="Offcut">
+      <a href="#videos" data-tab="videos">Videos</a>
+      <a href="#settings" data-tab="settings">Settings</a>
+    </nav>
+    <span class="mute top-note" id="left"></span>
+  </header>
+
+  <div id="demo-bar" class="demo-bar" hidden>This is a demo with a made-up episode. Nothing is sent anywhere and exporting is off. <a href="https://github.com/amancollective/offcut#install-it">Run your own Offcut</a> to clip your own videos.</div>
+
+  <main>
+    <section id="signin" class="card narrow" hidden>
+      <h1>Sign in to Offcut</h1>
+      <form id="signin-form" class="form">
+        <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+        <p class="error" id="signin-error" hidden></p>
+        <button class="btn primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="offline" class="card narrow" hidden>
+      <h1>Offcut isn't running</h1>
+      <p class="quiet">This page needs the Offcut server. Start it with <code>npm start</code>, or <a href="#demo">try the demo</a>.</p>
+    </section>
+
+    <section id="videos" class="tab" hidden>
+      <div class="layout">
+        <aside class="side">
+          <label id="drop" class="drop">
+            <input id="upload" type="file" accept="video/*,audio/*,.mkv,.mov">
+            <span><b>Add a video</b><br><span class="mute">A podcast, webinar or talk. Drop it here or click to choose.</span></span>
+          </label>
+          <div id="upload-progress" class="progress" hidden><div id="upload-bar"></div><span id="upload-text"></span></div>
+          <ul id="video-list" class="video-list"></ul>
+        </aside>
+
+        <div id="video" class="video" hidden>
+          <div class="split">
+            <div>
+              <h1 id="video-name"></h1>
+              <p class="mute" id="video-meta"></p>
+            </div>
+            <div class="row">
+              <button id="rename" class="btn small" type="button">Rename</button>
+              <button id="remove-video" class="btn small danger" type="button">Remove</button>
+            </div>
+          </div>
+
+          <div class="card step" id="step-transcript">
+            <div class="split">
+              <div>
+                <h2><span class="num">1</span> Transcript</h2>
+                <p class="quiet" id="transcript-lead"></p>
+              </div>
+              <div class="row" id="transcript-actions">
+                <button id="transcribe" class="btn primary" type="button">Transcribe with OpenAI</button>
+                <label class="btn file-btn">Use a captions file<input id="captions-file" type="file" accept=".srt,.vtt,text/vtt"></label>
+              </div>
+            </div>
+            <p class="job" id="transcript-job" hidden></p>
+            <div id="transcript-wrap" hidden>
+              <p class="mute">Click a line to start a clip there, then click the line it should end on.</p>
+              <ol id="transcript" class="transcript"></ol>
+              <div class="row" id="pick-row" hidden>
+                <span id="pick-text" class="quiet"></span>
+                <button id="pick-make" class="btn primary small" type="button">Make a clip</button>
+                <button id="pick-clear" class="btn small" type="button">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card step" id="step-clips">
+            <div class="split">
+              <div>
+                <h2><span class="num">2</span> Clips</h2>
+                <p class="quiet" id="clips-lead"></p>
+              </div>
+              <div class="row">
+                <select id="suggest-count" aria-label="How many clips to suggest"><option value="3">3 clips</option><option value="5" selected>5 clips</option><option value="8">8 clips</option></select>
+                <button id="suggest" class="btn primary" type="button">Suggest clips</button>
+              </div>
+            </div>
+            <p class="job" id="suggest-job" hidden></p>
+            <div id="clips" class="clips"></div>
+          </div>
+        </div>
+        <div id="no-video" class="card empty" hidden>
+          <h2>Add your first video</h2>
+          <p class="quiet">Offcut finds strong moments in a long recording, cuts them to vertical and adds captions. You choose what to keep.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="tab" hidden>
+      <div class="intro">
+        <h1>Settings</h1>
+        <p class="quiet">Offcut uses your own OpenAI key to transcribe and to suggest clips, so you pay OpenAI directly for what you use. Your key stays on your Offcut server. Without a key, add a captions file and pick clips yourself.</p>
+      </div>
+      <form id="settings-form" class="two">
+        <div class="card form">
+          <h2>OpenAI</h2>
+          <label><span>Key <span class="saved" id="key-saved" hidden>saved</span></span><input id="key" type="password" autocomplete="off"></label>
+          <div id="key-remove-row" hidden><button id="key-remove" class="btn small" type="button">Remove the key</button></div>
+          <label>Model for transcribing <span class="hint">Needs word timings. whisper-1 has them.</span><input id="transcribe-model"></label>
+          <label>Model for suggesting clips <span class="hint">A chat model that supports structured outputs, such as gpt-4o-mini.</span><input id="suggest-model" placeholder="gpt-4o-mini"></label>
+          <label>Language <span class="hint">A two-letter code like en or es. Leave empty to let OpenAI tell.</span><input id="language" maxlength="3"></label>
+          <label>Transcribing minutes a month <input id="monthly-minutes" type="number" min="0" step="1"></label>
+          <label>Suggestion runs a month <input id="monthly-suggestions" type="number" min="0" step="1"></label>
+          <p class="mute" id="left-detail"></p>
+        </div>
+        <div class="card form">
+          <h2>Your look</h2>
+          <fieldset class="seg" id="style-default"><legend>Caption style for new clips</legend></fieldset>
+          <label class="inline">Accent colour <input id="accent" type="color"></label>
+          <label>Your handle <span class="hint">Shown at the top of every clip, like @yourshow. Optional.</span><input id="handle" maxlength="40"></label>
+          <label>Largest upload, in MB <input id="max-upload" type="number" min="1" step="1"></label>
+          <p class="error" id="settings-error" hidden></p>
+          <div class="row"><button class="btn primary" type="submit">Save settings</button></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="editor" class="editor">
+    <div class="editor-in">
+      <div class="preview-col">
+        <div class="frame" id="frame">
+          <video id="pv-video" playsinline preload="metadata"></video>
+          <img id="pv-img" alt="">
+          <div class="handle-preview" id="pv-handle"></div>
+          <div class="cap" id="pv-cap"></div>
+        </div>
+        <div class="row center">
+          <button id="pv-play" class="btn" type="button">Play the clip</button>
+          <span class="mono mute" id="pv-time"></span>
+        </div>
+      </div>
+      <form id="editor-form" class="form edit-col">
+        <div class="split"><h2>Edit the clip</h2><button class="btn small" type="button" id="editor-close">Close</button></div>
+        <label>Title <input id="ed-title" maxlength="80"></label>
+        <div class="times">
+          <label>Starts <span class="nudge"><button type="button" class="btn small" data-nudge="start:-0.5">−½s</button><input id="ed-start" class="mono" inputmode="decimal"><button type="button" class="btn small" data-nudge="start:0.5">+½s</button></span></label>
+          <label>Ends <span class="nudge"><button type="button" class="btn small" data-nudge="end:-0.5">−½s</button><input id="ed-end" class="mono" inputmode="decimal"><button type="button" class="btn small" data-nudge="end:0.5">+½s</button></span></label>
+        </div>
+        <fieldset class="seg" id="ed-style"><legend>Captions</legend></fieldset>
+        <fieldset class="seg" id="ed-framing"><legend>Framing</legend>
+          <label><input type="radio" name="framing" value="fill"> Fill the screen</label>
+          <label><input type="radio" name="framing" value="fit"> Show the whole picture</label>
+        </fieldset>
+        <label id="ed-x-row">Where to crop <input id="ed-x" type="range" min="0" max="1" step="0.01"></label>
+        <details id="ed-captions-box">
+          <summary>Fix caption words</summary>
+          <p class="mute">Changing the start, end or caption style writes the captions again from the transcript.</p>
+          <ol id="ed-captions" class="cap-list"></ol>
+        </details>
+        <p class="error" id="editor-error" hidden></p>
+        <div class="row">
+          <button class="btn primary" type="submit">Save</button>
+          <button class="btn" type="button" id="ed-save-render">Save and render</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

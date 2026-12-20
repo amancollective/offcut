@@ -1,0 +1,33 @@
+{
+  "name": "offcut",
+  "version": "1.0.0",
+  "description": "One long video in, a week of clips out. Offcut finds strong moments in your podcast or video with your own OpenAI key (or your own captions), cuts them to vertical and burns in captions, ready for you to review and post. You host it.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/offcut",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/offcut.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/offcut/issues"
+  },
+  "keywords": [
+    "video-clips",
+    "shorts",
+    "reels",
+    "captions",
+    "podcast",
+    "self-hosted"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

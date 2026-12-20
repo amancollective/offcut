@@ -1,0 +1,20 @@
+name: Idea
+description: Suggest something Offcut could do.
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Tell us the situation, not just the feature.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+  - type: textarea
+    id: else
+    attributes:
+      label: Anything else?
+      description: Examples from other tools, sketches or screenshots.
